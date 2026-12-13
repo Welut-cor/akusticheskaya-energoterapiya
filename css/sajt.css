@@ -129,7 +129,10 @@ strong{font-weight:700}
 .geroj{display:flex;flex-direction:column;align-items:center;gap:56px;padding:0 24px}
 .geroj__tekst{display:flex;flex-direction:column;align-items:center;text-align:center}
 .geroj .plashki{justify-content:center}
-.geroj__zag{margin-top:24px;font-size:30px;line-height:32px;letter-spacing:-1px;hyphens:manual}
+/* Заголовок всегда в две строки, как на ПК: «Акустическая» / «энерготерапия». Слово не переносится,
+   а на узком экране шрифт уменьшается так, чтобы оно влезло (запас - на запасной шрифт и крупный текст в телефоне). */
+.geroj__zag{margin-top:24px;font-size:min(30px,calc((100vw - 48px) / 9.6));line-height:1.07;letter-spacing:-1px}
+.geroj__zag span,.geroj__zag em{display:block;white-space:nowrap}
 .geroj__lid{max-width:320px;margin-top:22px}
 .geroj__knopka{margin-top:36px;width:276px}
 .geroj__video{position:relative;display:flex;flex-direction:column;align-items:center;width:min(330px,100%)}
@@ -178,7 +181,7 @@ strong{font-weight:700}
   }
   .geroj__tekst{align-items:flex-start;text-align:left;max-width:520px}
   .geroj .plashki{justify-content:flex-start}
-  .geroj__zag{text-align:left;font-size:52px;line-height:54px}
+  .geroj__zag{text-align:left;font-size:52px;line-height:1.04}
   .geroj__lid{max-width:440px;margin-top:28px}
   .geroj__knopka{margin-top:50px;width:328px}
   .geroj__video{width:400px;flex:none}
