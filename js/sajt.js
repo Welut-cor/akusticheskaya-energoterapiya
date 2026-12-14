@@ -33,6 +33,17 @@
     });
   });
 
+  /* --- прошедшие мероприятия прячутся сами: data-konec - время окончания;
+         блок, где не осталось ни одной даты, прячется целиком --- */
+  var seychas = Date.now();
+  document.querySelectorAll('[data-konec]').forEach(function (el) {
+    var t = Date.parse(el.getAttribute('data-konec'));
+    if (!isNaN(t) && t < seychas) el.classList.add('proshlo');
+  });
+  document.querySelectorAll('[data-meropr-gruppa]').forEach(function (g) {
+    if (!g.querySelector('[data-konec]:not(.proshlo)')) g.classList.add('pusto');
+  });
+
   /* --- плавное появление блоков при прокрутке --- */
   var bloki = document.querySelectorAll('[data-poyav]');
   if (tihoe || !('IntersectionObserver' in window)) {

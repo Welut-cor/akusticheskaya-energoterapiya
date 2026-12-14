@@ -137,6 +137,11 @@ strong{font-weight:700}
 .geroj__knopka{margin-top:36px;width:276px}
 .geroj__video{position:relative;display:flex;flex-direction:column;align-items:center;width:min(330px,100%)}
 .geroj__podpis{margin-top:14px;font-size:var(--t-mel);line-height:var(--s-mel)}
+/* строка «Ближайшие мероприятия: 17.12 27.12» под кнопкой */
+.geroj__blizh{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin-top:22px;font-size:var(--t-mel);line-height:var(--s-mel)}
+.geroj__blizh a:first-child{color:var(--tusk)}
+.geroj__blizh .plashka{transition:background-color .25s}
+.geroj__blizh .plashka:hover{background:var(--golub)}
 
 /* круги-«волны» гонга за видео */
 .volny{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
@@ -184,6 +189,7 @@ strong{font-weight:700}
   .geroj__zag{text-align:left;font-size:52px;line-height:1.04}
   .geroj__lid{max-width:440px;margin-top:28px}
   .geroj__knopka{margin-top:50px;width:328px}
+  .geroj__blizh{justify-content:flex-start;margin-top:26px}
   .geroj__video{width:400px;flex:none}
 }
 
@@ -194,6 +200,26 @@ strong{font-weight:700}
 @keyframes beg{to{transform:translateX(-50%)}}
 .bez-dvizh .begushchaya__lenta{animation:none}
 @media (min-width:960px){.begushchaya{margin-top:100px}}
+
+/* ---------- ближайшие мероприятия (вверху и копия внизу) ---------- */
+.meropriyatiya{padding:50px 11px 40px}
+.meropr__spisok{display:grid;grid-template-columns:minmax(0,500px);justify-content:center;gap:20px;margin-top:40px}
+.meropr{display:flex;flex-direction:column;align-items:flex-start;padding:30px 21px 26px}
+.meropr__kogda{display:flex;align-items:center;gap:12px}
+.meropr__data{font-size:34px;line-height:36px;font-style:italic}
+.meropr__vremya{margin-top:8px;font-size:var(--t-lid);line-height:var(--s-lid)}
+.meropr__mesto{margin-top:16px;color:var(--tusk)}
+.meropr__mesto strong{color:var(--tekst)}
+.meropr__knopki{display:flex;gap:11px;align-self:stretch;margin-top:24px}
+.meropr__knopki .knopka{flex:1;padding:0 10px}
+@media (min-width:960px){
+  .meropriyatiya{padding:60px 20px 40px}
+  .meropr__spisok{grid-template-columns:repeat(2,500px);margin-top:50px}
+  .meropr{padding:36px 30px 32px}
+  .meropr__data{font-size:44px;line-height:46px}
+}
+/* прошедшие даты и пустые блоки прячет js/sajt.js */
+.proshlo,.pusto{display:none !important}
 
 /* ---------- «глаз»: что это ---------- */
 .glaz{display:grid;place-items:center;min-height:500px;padding:40px 0;text-align:center;overflow-x:clip}
